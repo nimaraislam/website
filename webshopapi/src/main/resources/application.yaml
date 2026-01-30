@@ -1,0 +1,30 @@
+spring:
+  profiles:
+    active: local
+
+  datasource:
+    url: jdbc:mysql://localhost:3307/webshop?serverTimezone=UTC
+    username: root
+    password: rootpass
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+    ddl-auto: validate
+    database-platform: org.hibernate.dialect.MySQLDialect
+    show-sql: true
+
+flyway:
+  enabled: true
+  locations: classpath:db/migration
+
+web:
+  resources:
+    static-locations: file:./webshopapi/uploads/
+
+mvc:
+  static-path-pattern: /uploads/**
+
+app:
+  upload-dir: ./webshopapi/uploads
+
